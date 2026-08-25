@@ -177,6 +177,46 @@
   }
   .authbar .item span{font-size:13.5px; font-weight:700; color:var(--text-dark);}
 
+  /* Clients carousel */
+  .clients{background:var(--white); padding:64px 0 76px;}
+  .clients .section-head{margin-bottom:36px;}
+  .clients-track-wrap{
+    overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .clients-track{
+    display:flex;
+    align-items:center;
+    width:max-content;
+    animation:clients-scroll 36s linear infinite;
+  }
+  .clients-track-wrap:hover .clients-track{animation-play-state:paused;}
+  @keyframes clients-scroll{
+    to{transform:translateX(-50%);}
+  }
+  .client-logo{
+    flex:0 0 auto;
+    height:68px; width:160px;
+    margin:0 30px;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--white);
+    border:1px solid var(--gray-100);
+    border-radius:12px;
+    padding:14px 20px;
+    filter:grayscale(1) opacity(.6);
+    transition:filter .25s ease, transform .25s ease, border-color .25s ease;
+  }
+  .client-logo:hover{filter:grayscale(0) opacity(1); transform:translateY(-3px); border-color:var(--gray-300);}
+  .client-logo img{max-height:100%; max-width:100%; object-fit:contain;}
+  @media (prefers-reduced-motion:reduce){
+    .clients-track{animation:none;}
+    .clients-track-wrap{overflow-x:auto;}
+  }
+  @media (max-width:600px){
+    .client-logo{height:52px; width:120px; margin:0 18px; padding:10px 14px;}
+  }
+
   /* Stats */
   .stats-section{
     display:grid; grid-template-columns:1fr 1fr;
@@ -444,6 +484,44 @@
     </div>
   </div>
 </div>
+
+<section class="clients" id="clientes">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Empresas que confían en nosotros</div>
+      <h2>Compañías que protegemos día a día</h2>
+    </div>
+  </div>
+  <div class="clients-track-wrap">
+    <div class="clients-track">
+      <div class="client-logo"><img src="images/clientes/jm-logistic.jpg" alt="JM Logistic Premium Air & Sea" loading="lazy"></div>
+      <div class="client-logo"><img src="images/clientes/noatum-logistics.jpg" alt="Noatum Logistics" loading="lazy"></div>
+      <div class="client-logo"><img src="images/clientes/peru-naturals.jpg" alt="Peru Naturals" loading="lazy"></div>
+      <div class="client-logo"><img src="images/clientes/rodasur.jpg" alt="Rodasur" loading="lazy"></div>
+      <div class="client-logo"><img src="images/clientes/senda.jpg" alt="Senda Logística & Transporte" loading="lazy"></div>
+      <div class="client-logo"><img src="images/clientes/vyp-customs.jpg" alt="V&P Customs" loading="lazy"></div>
+      <div class="client-logo"><img src="images/clientes/wari-service.jpg" alt="Wari Service" loading="lazy"></div>
+      <div class="client-logo"><img src="images/clientes/ad-logistics.jpg" alt="AD Logistics Worldwide Solutions" loading="lazy"></div>
+      <div class="client-logo"><img src="images/clientes/brms-harraso.jpg" alt="BRMS Harraso Transport" loading="lazy"></div>
+      <div class="client-logo"><img src="images/clientes/ennex.jpg" alt="Ennex S.A.C." loading="lazy"></div>
+      <div class="client-logo"><img src="images/clientes/fulter.jpg" alt="Fulter Logistics" loading="lazy"></div>
+      <div class="client-logo"><img src="images/clientes/grupo-pml.jpg" alt="Grupo PML Agentes de Aduanas" loading="lazy"></div>
+      <!-- duplicado para el loop infinito -->
+      <div class="client-logo" aria-hidden="true"><img src="images/clientes/jm-logistic.jpg" alt="" loading="lazy"></div>
+      <div class="client-logo" aria-hidden="true"><img src="images/clientes/noatum-logistics.jpg" alt="" loading="lazy"></div>
+      <div class="client-logo" aria-hidden="true"><img src="images/clientes/peru-naturals.jpg" alt="" loading="lazy"></div>
+      <div class="client-logo" aria-hidden="true"><img src="images/clientes/rodasur.jpg" alt="" loading="lazy"></div>
+      <div class="client-logo" aria-hidden="true"><img src="images/clientes/senda.jpg" alt="" loading="lazy"></div>
+      <div class="client-logo" aria-hidden="true"><img src="images/clientes/vyp-customs.jpg" alt="" loading="lazy"></div>
+      <div class="client-logo" aria-hidden="true"><img src="images/clientes/wari-service.jpg" alt="" loading="lazy"></div>
+      <div class="client-logo" aria-hidden="true"><img src="images/clientes/ad-logistics.jpg" alt="" loading="lazy"></div>
+      <div class="client-logo" aria-hidden="true"><img src="images/clientes/brms-harraso.jpg" alt="" loading="lazy"></div>
+      <div class="client-logo" aria-hidden="true"><img src="images/clientes/ennex.jpg" alt="" loading="lazy"></div>
+      <div class="client-logo" aria-hidden="true"><img src="images/clientes/fulter.jpg" alt="" loading="lazy"></div>
+      <div class="client-logo" aria-hidden="true"><img src="images/clientes/grupo-pml.jpg" alt="" loading="lazy"></div>
+    </div>
+  </div>
+</section>
 
 <div class="stats-section">
   <div class="stats-copy">
