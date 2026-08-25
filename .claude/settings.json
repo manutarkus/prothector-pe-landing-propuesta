@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cd \"$CLAUDE_PROJECT_DIR\" && git add -A && { git diff --cached --quiet || git commit -m \"Auto-commit: $(git diff --cached --name-only | tr '\\n' ', ' | sed 's/, $//' | cut -c1-200)\"; } || true",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && git add -A && { git diff --cached --quiet || git commit -m \"Auto-commit: $(git diff --cached --name-only | tr '\\n' ',' | sed 's/,$//' | sed 's/,/, /g' | cut -c1-200)\"; } || true",
             "shell": "bash",
             "timeout": 30,
             "statusMessage": "Auto-commit de cambios..."
