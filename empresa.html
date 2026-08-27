@@ -225,8 +225,20 @@
     .quienes-grid{grid-template-columns:1fr;}
     .vmv-grid{grid-template-columns:1fr;}
     .footer-grid{grid-template-columns:1fr 1fr;}
-    nav ul{display:none;}
     .authbar .container{gap:24px;}
+    .nav-cta{display:none;}
+    .menu-toggle{display:flex;}
+    nav{
+      position:absolute; top:100%; left:0; right:0;
+      background:var(--white);
+      border-bottom:1px solid var(--gray-100);
+      box-shadow:0 16px 30px -18px rgba(0,25,102,.25);
+      display:none;
+    }
+    nav.open{display:block;}
+    nav ul{flex-direction:column; gap:0; padding:8px 24px 16px;}
+    nav ul li a{display:block; padding:14px 0; border-bottom:1px solid var(--gray-100); font-size:15px;}
+    nav ul li:last-child a{border-bottom:none;}
   }
   @media (max-width:600px){
     .footer-grid{grid-template-columns:1fr;}
