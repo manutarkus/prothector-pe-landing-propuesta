@@ -527,7 +527,7 @@
       setTimeout(() => {
         status.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Correo enviado. Abriendo WhatsApp con tu mensaje…';
 
-        const msg = buildMessage({nombre, email, whatsapp, servicio});
+        const msg = buildMessage({nombre, email, whatsapp, servicio, mensaje});
         const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
 
         // Paso 3: abrir WhatsApp con el mismo mensaje del correo.
