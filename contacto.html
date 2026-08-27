@@ -489,10 +489,14 @@
   const WHATSAPP_NUMBER = '51924988571';
 
   function buildMessage(data){
-    return `Hola Prothector PE, quiero cotizar el servicio de *${data.servicio}*.%0A%0A`
+    let msg = `Hola Prothector PE, quiero cotizar el servicio de *${data.servicio}*.%0A%0A`
          + `Nombre: ${data.nombre}%0A`
          + `Email: ${data.email}%0A`
          + `WhatsApp: ${data.whatsapp}`;
+    if (data.mensaje){
+      msg += `%0A%0AMensaje: ${data.mensaje}`;
+    }
+    return msg;
   }
 
   document.querySelectorAll('form.quote-form').forEach(form => {
