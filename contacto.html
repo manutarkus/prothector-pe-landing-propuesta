@@ -506,6 +506,8 @@
       const nombre = form.querySelector('[name="nombre"]').value.trim();
       const email = form.querySelector('[name="email"]').value.trim();
       const whatsapp = form.querySelector('[name="whatsapp"]').value.trim();
+      const mensajeField = form.querySelector('[name="mensaje"]');
+      const mensaje = mensajeField ? encodeURIComponent(mensajeField.value.trim()) : '';
       let servicio = 'Prevención';
       const radioChecked = form.querySelector('[name="servicio"]:checked');
       const select = form.querySelector('select[name="servicio"]');
