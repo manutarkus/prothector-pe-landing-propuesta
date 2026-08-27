@@ -429,6 +429,23 @@
 </a>
 
 <script>
+  const menuToggle = document.querySelector('.menu-toggle');
+  const mainNav = document.querySelector('header nav');
+  if (menuToggle && mainNav){
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      menuToggle.classList.toggle('active', isOpen);
+      menuToggle.setAttribute('aria-expanded', isOpen);
+    });
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuToggle.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
   /*
    * PROPUESTA DE EMBUDO DE VENTAS
    * 1) El usuario completa el formulario.
