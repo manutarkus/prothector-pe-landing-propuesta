@@ -346,12 +346,15 @@
   /* Process */
   .process{background:var(--white);}
   .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
-  .step{position:relative; padding:24px 20px; text-align:center;}
+  .step{position:relative; padding:24px 20px; text-align:center; border-radius:var(--radius); transition:background .25s ease;}
+  .step:hover{background:var(--offwhite);}
   .step .snum{
     width:44px;height:44px;border-radius:50%; margin:0 auto 16px;
     background:var(--offwhite); border:2px solid var(--gray-300);
     display:flex;align-items:center;justify-content:center; font-weight:800; color:var(--text-dark);
+    transition:background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
   }
+  .step:hover .snum{background:var(--cta-blue); border-color:var(--cta-blue); color:#fff; transform:scale(1.1);}
   .step h4{font-size:15px; margin-bottom:8px; color:var(--text-dark);}
   .step p{font-size:13.5px;}
 
