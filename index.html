@@ -1070,8 +1070,12 @@
     };
   }
 
-  if (playOverlay){
-    playOverlay.addEventListener('click', () => { if (ytPlayer) ytPlayer.playVideo(); });
+  if (videoPoster){
+    videoPoster.addEventListener('click', e => {
+      e.preventDefault();
+      videoPoster.classList.add('hidden');
+      if (ytPlayer) ytPlayer.playVideo();
+    });
   }
 
   if (playToggle){
