@@ -1024,11 +1024,23 @@
   });
 
   const videoFrameEl = document.getElementById('home-video-frame');
+  const videoFrameWrap = document.querySelector('.video-frame');
+  const playOverlay = document.querySelector('.video-play-overlay');
+  const playToggle = document.querySelector('.video-play-toggle');
   const muteBtn = document.querySelector('.video-mute-toggle');
   const ccBtn = document.querySelector('.video-cc-toggle');
+  const fsBtn = document.querySelector('.video-fullscreen-toggle');
   let ytPlayer = null;
   let muted = true;
   let captionsOn = false;
+
+  function setPlayIcon(playing){
+    if (!playToggle) return;
+    playToggle.querySelector('.icon-play').style.display = playing ? 'none' : 'block';
+    playToggle.querySelector('.icon-pause').style.display = playing ? 'block' : 'none';
+    playToggle.setAttribute('aria-pressed', String(playing));
+    playToggle.setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
+  }
 
   if (videoFrameEl){
     const ytApiTag = document.createElement('script');
@@ -1039,16 +1051,28 @@
         events: {
           onReady: function(){
             ytPlayer.unloadModule('captions');
-            setTimeout(() => ytPlayer.unloadModule('captions'), 400);
           },
           onStateChange: function(e){
-            if (e.data === YT.PlayerState.PLAYING && !captionsOn){
-              ytPlayer.unloadModule('captions');
-            }
+            const playing = e.data === YT.PlayerState.PLAYING;
+            videoFrameWrap.classList.toggle('is-playing', playing);
+            setPlayIcon(playing);
+            if (playing && !captionsOn){ ytPlayer.unloadModule('captions'); }
           }
         }
       });
     };
+  }
+
+  if (playOverlay){
+    playOverlay.addEventListener('click', () => { if (ytPlayer) ytPlayer.playVideo(); });
+  }
+
+  if (playToggle){
+    playToggle.addEventListener('click', () => {
+      if (!ytPlayer) return;
+      const state = ytPlayer.getPlayerState();
+      state === YT.PlayerState.PLAYING ? ytPlayer.pauseVideo() : ytPlayer.playVideo();
+    });
   }
 
   if (muteBtn){
@@ -1068,6 +1092,13 @@
       if (ytPlayer){ captionsOn ? ytPlayer.loadModule('captions') : ytPlayer.unloadModule('captions'); }
       ccBtn.setAttribute('aria-pressed', String(captionsOn));
       ccBtn.setAttribute('aria-label', captionsOn ? 'Desactivar subtítulos' : 'Activar subtítulos');
+    });
+  }
+
+  if (fsBtn){
+    fsBtn.addEventListener('click', () => {
+      if (videoFrameEl.requestFullscreen) videoFrameEl.requestFullscreen();
+      else if (videoFrameEl.webkitRequestFullscreen) videoFrameEl.webkitRequestFullscreen();
     });
   }
 
