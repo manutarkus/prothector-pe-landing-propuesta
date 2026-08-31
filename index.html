@@ -953,7 +953,15 @@
     window.onYouTubeIframeAPIReady = function(){
       ytPlayer = new YT.Player('home-video-frame', {
         events: {
-          onReady: function(){ ytPlayer.unloadModule('captions'); }
+          onReady: function(){
+            ytPlayer.unloadModule('captions');
+            setTimeout(() => ytPlayer.unloadModule('captions'), 400);
+          },
+          onStateChange: function(e){
+            if (e.data === YT.PlayerState.PLAYING && !captionsOn){
+              ytPlayer.unloadModule('captions');
+            }
+          }
         }
       });
     };
