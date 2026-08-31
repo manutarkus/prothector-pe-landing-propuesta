@@ -875,6 +875,14 @@
     });
   });
 
+  document.querySelectorAll('.why-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const detail = btn.nextElementSibling;
+      const isOpen = detail.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen);
+    });
+  });
+
   /*
    * PROPUESTA DE EMBUDO DE VENTAS
    * 1) El usuario completa el formulario.
