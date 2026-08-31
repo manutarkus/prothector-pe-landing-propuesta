@@ -939,21 +939,43 @@
     });
   });
 
-  const videoFrame = document.querySelector('.video-frame iframe');
+  const videoFrameEl = document.getElementById('home-video-frame');
   const muteBtn = document.querySelector('.video-mute-toggle');
-  if (videoFrame && muteBtn){
-    let muted = true;
+  const ccBtn = document.querySelector('.video-cc-toggle');
+  let ytPlayer = null;
+  let muted = true;
+  let captionsOn = false;
+
+  if (videoFrameEl){
+    const ytApiTag = document.createElement('script');
+    ytApiTag.src = 'https://www.youtube.com/iframe_api';
+    document.body.appendChild(ytApiTag);
+    window.onYouTubeIframeAPIReady = function(){
+      ytPlayer = new YT.Player('home-video-frame', {
+        events: {
+          onReady: function(){ ytPlayer.unloadModule('captions'); }
+        }
+      });
+    };
+  }
+
+  if (muteBtn){
     muteBtn.addEventListener('click', () => {
       muted = !muted;
-      videoFrame.contentWindow.postMessage(JSON.stringify({
-        event: 'command',
-        func: muted ? 'mute' : 'unMute',
-        args: []
-      }), '*');
+      if (ytPlayer){ muted ? ytPlayer.mute() : ytPlayer.unMute(); }
       muteBtn.setAttribute('aria-pressed', String(!muted));
       muteBtn.setAttribute('aria-label', muted ? 'Activar sonido' : 'Silenciar');
       muteBtn.querySelector('.icon-muted').style.display = muted ? 'block' : 'none';
       muteBtn.querySelector('.icon-unmuted').style.display = muted ? 'none' : 'block';
+    });
+  }
+
+  if (ccBtn){
+    ccBtn.addEventListener('click', () => {
+      captionsOn = !captionsOn;
+      if (ytPlayer){ captionsOn ? ytPlayer.loadModule('captions') : ytPlayer.unloadModule('captions'); }
+      ccBtn.setAttribute('aria-pressed', String(captionsOn));
+      ccBtn.setAttribute('aria-label', captionsOn ? 'Desactivar subtítulos' : 'Activar subtítulos');
     });
   }
 
