@@ -173,7 +173,9 @@
     display:flex; align-items:center; justify-content:center;
     color:var(--text-dark); margin-bottom:20px;
     box-shadow:0 4px 12px -4px rgba(0,25,102,.1);
+    transition:background .25s ease, color .25s ease, transform .25s ease, border-color .25s ease;
   }
+  .vmv-card:hover .vmv-icon{background:var(--cta-blue); border-color:var(--cta-blue); color:#fff; transform:scale(1.08) rotate(-4deg);}
   .vmv-icon svg{width:26px;height:26px;}
   .vmv-card h3{margin-bottom:10px;}
   .vmv-card p{font-size:14.5px;}
@@ -183,7 +185,10 @@
     background:var(--white); border:1px solid var(--gray-100);
     padding:8px 14px; border-radius:999px;
     font-size:13px; font-weight:700; color:var(--text-dark);
+    transition:background .2s ease, color .2s ease, transform .2s ease, border-color .2s ease;
+    cursor:default;
   }
+  .valores-tags span:hover{background:var(--cta-blue); border-color:var(--cta-blue); color:#fff; transform:translateY(-2px);}
 
   /* Simple CTA banner */
   .cta-banner{
