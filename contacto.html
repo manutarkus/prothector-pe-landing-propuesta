@@ -30,16 +30,30 @@
   @view-transition{
     navigation:auto;
   }
-  @keyframes page-fade-in{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+  @keyframes page-fade-in{ from{opacity:0;} to{opacity:1;} }
   body{
     font-family:'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     background:var(--white);
     color:var(--text-body);
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
-    animation:page-fade-in .45s ease;
+    animation:page-fade-in .3s ease;
   }
   body.page-leaving{opacity:0; transition:opacity .2s ease;}
+  @keyframes enter-top{ from{opacity:0; transform:translateY(-30px);} to{opacity:1; transform:translateY(0);} }
+  @keyframes enter-bottom{ from{opacity:0; transform:translateY(30px);} to{opacity:1; transform:translateY(0);} }
+  @keyframes enter-left{ from{opacity:0; transform:translateX(-40px);} to{opacity:1; transform:translateX(0);} }
+  @keyframes enter-right{ from{opacity:0; transform:translateX(40px);} to{opacity:1; transform:translateX(0);} }
+  .enter-top{animation:enter-top .6s cubic-bezier(.2,.8,.2,1) both;}
+  .enter-bottom{animation:enter-bottom .6s cubic-bezier(.2,.8,.2,1) both;}
+  .enter-left{animation:enter-left .6s cubic-bezier(.2,.8,.2,1) both;}
+  .enter-right{animation:enter-right .6s cubic-bezier(.2,.8,.2,1) both;}
+  .enter-d1{animation-delay:.1s;}
+  .enter-d2{animation-delay:.2s;}
+  .enter-d3{animation-delay:.3s;}
+  @media (prefers-reduced-motion:reduce){
+    .enter-top, .enter-bottom, .enter-left, .enter-right{animation:none;}
+  }
   img{max-width:100%;display:block;}
   a{color:inherit;text-decoration:none;}
   .container{max-width:1180px;margin:0 auto;padding:0 24px;}
