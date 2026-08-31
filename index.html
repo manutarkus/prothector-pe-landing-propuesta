@@ -595,13 +595,23 @@
       <h2>Nuestro equipo en acción</h2>
     </div>
     <div class="video-frame">
-      <iframe id="home-video-frame" src="https://www.youtube.com/embed/W-dGuSd3J8U?autoplay=1&mute=1&loop=1&playlist=W-dGuSd3J8U&controls=0&modestbranding=1&rel=0&playsinline=1&enablejsapi=1&cc_load_policy=0" title="Video Prothector PE" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      <iframe id="home-video-frame" src="https://www.youtube.com/embed/W-dGuSd3J8U?mute=1&controls=0&modestbranding=1&rel=0&playsinline=1&enablejsapi=1&cc_load_policy=0" title="Video Prothector PE" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+      <button class="video-play-overlay" aria-label="Reproducir video">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </button>
       <div class="video-controls">
+        <button class="video-play-toggle" aria-label="Reproducir" aria-pressed="false">
+          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
+        </button>
         <button class="video-mute-toggle" aria-label="Activar sonido" aria-pressed="false">
           <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>
           <svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
         </button>
         <button class="video-cc-toggle" aria-label="Activar subtítulos" aria-pressed="false">CC</button>
+        <button class="video-fullscreen-toggle" aria-label="Pantalla completa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
       </div>
     </div>
   </div>
