@@ -525,6 +525,21 @@
       setTimeout(() => { window.location.href = href; }, 200);
     });
   });
+
+  document.querySelectorAll('.wa-trigger').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      const menu = btn.nextElementSibling;
+      document.querySelectorAll('.wa-menu.open').forEach(m => { if (m !== menu) m.classList.remove('open'); });
+      menu.classList.toggle('open');
+    });
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.wa-picker')){
+      document.querySelectorAll('.wa-menu.open').forEach(m => m.classList.remove('open'));
+    }
+  });
 </script>
 
 </body>
