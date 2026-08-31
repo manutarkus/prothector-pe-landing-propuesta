@@ -741,6 +741,16 @@
     });
   }
 
+  document.querySelectorAll('a[href]').forEach(link => {
+    const href = link.getAttribute('href');
+    if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:') || link.target === '_blank') return;
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      document.body.classList.add('page-leaving');
+      setTimeout(() => { window.location.href = href; }, 200);
+    });
+  });
+
   /*
    * PROPUESTA DE EMBUDO DE VENTAS
    * 1) El usuario completa el formulario.
