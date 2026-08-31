@@ -935,6 +935,24 @@
     });
   });
 
+  const videoFrame = document.querySelector('.video-frame iframe');
+  const muteBtn = document.querySelector('.video-mute-toggle');
+  if (videoFrame && muteBtn){
+    let muted = true;
+    muteBtn.addEventListener('click', () => {
+      muted = !muted;
+      videoFrame.contentWindow.postMessage(JSON.stringify({
+        event: 'command',
+        func: muted ? 'mute' : 'unMute',
+        args: []
+      }), '*');
+      muteBtn.setAttribute('aria-pressed', String(!muted));
+      muteBtn.setAttribute('aria-label', muted ? 'Activar sonido' : 'Silenciar');
+      muteBtn.querySelector('.icon-muted').style.display = muted ? 'block' : 'none';
+      muteBtn.querySelector('.icon-unmuted').style.display = muted ? 'none' : 'block';
+    });
+  }
+
   /*
    * PROPUESTA DE EMBUDO DE VENTAS
    * 1) El usuario completa el formulario.
