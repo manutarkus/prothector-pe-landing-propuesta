@@ -613,6 +613,89 @@
       document.querySelectorAll('.wa-menu.open').forEach(m => m.classList.remove('open'));
     }
   });
+
+  const videoFrameEl = document.getElementById('empresa-video-frame');
+  const videoFrameWrap = document.querySelector('.video-frame');
+  const videoPoster = document.getElementById('empresa-video-poster');
+  const playToggle = document.querySelector('.video-play-toggle');
+  const muteBtn = document.querySelector('.video-mute-toggle');
+  const ccBtn = document.querySelector('.video-cc-toggle');
+  const fsBtn = document.querySelector('.video-fullscreen-toggle');
+  let ytPlayer = null;
+  let muted = true;
+  let captionsOn = false;
+
+  function setPlayIcon(playing){
+    if (!playToggle) return;
+    playToggle.querySelector('.icon-play').style.display = playing ? 'none' : 'block';
+    playToggle.querySelector('.icon-pause').style.display = playing ? 'block' : 'none';
+    playToggle.setAttribute('aria-pressed', String(playing));
+    playToggle.setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
+  }
+
+  if (videoFrameEl){
+    const ytApiTag = document.createElement('script');
+    ytApiTag.src = 'https://www.youtube.com/iframe_api';
+    document.body.appendChild(ytApiTag);
+    window.onYouTubeIframeAPIReady = function(){
+      ytPlayer = new YT.Player('empresa-video-frame', {
+        events: {
+          onReady: function(){
+            ytPlayer.unloadModule('captions');
+          },
+          onStateChange: function(e){
+            const playing = e.data === YT.PlayerState.PLAYING;
+            videoFrameWrap.classList.toggle('is-playing', playing);
+            setPlayIcon(playing);
+            if (playing && !captionsOn){ ytPlayer.unloadModule('captions'); }
+          }
+        }
+      });
+    };
+  }
+
+  if (videoPoster){
+    videoPoster.addEventListener('click', e => {
+      e.preventDefault();
+      videoPoster.classList.add('hidden');
+      if (ytPlayer) ytPlayer.playVideo();
+    });
+  }
+
+  if (playToggle){
+    playToggle.addEventListener('click', () => {
+      if (!ytPlayer) return;
+      const state = ytPlayer.getPlayerState();
+      state === YT.PlayerState.PLAYING ? ytPlayer.pauseVideo() : ytPlayer.playVideo();
+    });
+  }
+
+  if (muteBtn){
+    muteBtn.addEventListener('click', () => {
+      muted = !muted;
+      if (ytPlayer){ muted ? ytPlayer.mute() : ytPlayer.unMute(); }
+      muteBtn.setAttribute('aria-pressed', String(!muted));
+      muteBtn.setAttribute('aria-label', muted ? 'Activar sonido' : 'Silenciar');
+      muteBtn.querySelector('.icon-muted').style.display = muted ? 'block' : 'none';
+      muteBtn.querySelector('.icon-unmuted').style.display = muted ? 'none' : 'block';
+    });
+  }
+
+  if (ccBtn){
+    ccBtn.addEventListener('click', () => {
+      captionsOn = !captionsOn;
+      if (ytPlayer){ captionsOn ? ytPlayer.loadModule('captions') : ytPlayer.unloadModule('captions'); }
+      ccBtn.setAttribute('aria-pressed', String(captionsOn));
+      ccBtn.setAttribute('aria-label', captionsOn ? 'Desactivar subtítulos' : 'Activar subtítulos');
+    });
+  }
+
+  if (fsBtn){
+    fsBtn.addEventListener('click', () => {
+      if (videoFrameEl.requestFullscreen) videoFrameEl.requestFullscreen();
+      else if (videoFrameEl.webkitRequestFullscreen) videoFrameEl.webkitRequestFullscreen();
+    });
+  }
 </script>
 
 </body>
