@@ -120,9 +120,8 @@
   /* Page hero (banner) */
   .page-hero{
     position:relative;
-    padding:64px 0 60px;
+    padding:96px 0 84px;
     overflow:hidden;
-    text-align:center;
     background:
       linear-gradient(115deg, rgba(1,76,128,.92), rgba(1,76,128,.78)),
       radial-gradient(900px 500px at 90% -10%, rgba(0,163,255,.35), transparent 60%),
@@ -130,9 +129,9 @@
     background-size:cover;
     background-position:center;
   }
-  .page-hero .eyebrow{justify-content:center; display:flex;}
+  .hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:start;}
   .page-hero h1{color:#fff; margin-bottom:16px;}
-  .page-hero p.lead{max-width:620px; margin:0 auto; font-size:17px; color:rgba(255,255,255,.85);}
+  .page-hero p.lead{font-size:17px; margin-bottom:26px; color:rgba(255,255,255,.85);}
 
   /* Trust / authorization bar */
   .authbar{background:var(--offwhite); border-bottom:1px solid var(--gray-100); padding:26px 0;}
