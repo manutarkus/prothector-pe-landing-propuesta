@@ -120,8 +120,8 @@
   /* Page hero (banner) */
   .page-hero{
     position:relative;
-    height:calc(100vh - 103px);
-    height:calc(100svh - 103px);
+    min-height:calc(100vh - 103px);
+    min-height:calc(100svh - 103px);
     display:flex;
     align-items:center;
     padding:40px 0;
@@ -133,10 +133,8 @@
     background-size:cover;
     background-position:center;
   }
-  .page-hero .container{width:100%; height:100%;}
-  .hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:stretch; height:100%;}
-  .hero-grid > div:first-child{display:flex; flex-direction:column; justify-content:center;}
-  .quote-card{max-height:100%; overflow-y:auto;}
+  .page-hero .container{width:100%;}
+  .hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center;}
   .page-hero h1{color:#fff; margin-bottom:16px;}
   .page-hero p.lead{font-size:17px; margin-bottom:26px; color:rgba(255,255,255,.85);}
 
