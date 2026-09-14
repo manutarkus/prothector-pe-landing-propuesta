@@ -1049,26 +1049,6 @@
   }
 
   /*
-   * PROPUESTA DE EMBUDO DE VENTAS
-   * 1) El usuario completa el formulario.
-   * 2) (En producción) el formulario envía un correo a Prothector con los datos.
-   *    En esta maqueta simulamos ese paso con un mensaje de confirmación.
-   * 3) Automáticamente se abre WhatsApp con EL MISMO mensaje que se envió por
-   *    correo, para que la conversación continúe sin que el cliente repita nada.
-   *
-   * Número real de Prothector PE (924 988 571), en formato internacional
-   * sin espacios ni símbolos.
-   */
-  const WHATSAPP_NUMBER = '51924988571';
-
-  function buildMessage(data){
-    return `Hola Prothector PE, quiero cotizar el servicio de *${data.servicio}*.%0A%0A`
-         + `Nombre: ${data.nombre}%0A`
-         + `Email: ${data.email}%0A`
-         + `WhatsApp: ${data.whatsapp}`;
-  }
-
-  /*
    * ESTADÍSTICAS ANIMADAS
    * Cada número cuenta desde 0 hasta su valor real la primera vez que
    * la sección entra en pantalla (IntersectionObserver), con una curva
