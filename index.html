@@ -1084,43 +1084,6 @@
     }, {threshold: 0.35});
     io.observe(statsSection);
   }
-
-  document.querySelectorAll('form.quote-form').forEach(form => {
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-
-      const nombre = form.querySelector('[name="nombre"]').value.trim();
-      const email = form.querySelector('[name="email"]').value.trim();
-      const whatsapp = form.querySelector('[name="whatsapp"]').value.trim();
-      let servicio = 'Prevención';
-      const radioChecked = form.querySelector('[name="servicio"]:checked');
-      const select = form.querySelector('select[name="servicio"]');
-      if (radioChecked) servicio = radioChecked.value;
-      else if (select) servicio = select.value;
-
-      if (!nombre || !email || !whatsapp){
-        return;
-      }
-
-      const status = form.querySelector('.funnel-status');
-      status.style.display = 'flex';
-      status.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Enviando correo de confirmación…';
-
-      // Paso 2 (simulado): en producción aquí se envía el correo (ej. vía WPForms,
-      // Formspree, o un endpoint propio) con el mismo texto que arma buildMessage().
-      setTimeout(() => {
-        status.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Correo enviado. Abriendo WhatsApp con tu mensaje…';
-
-        const msg = buildMessage({nombre, email, whatsapp, servicio});
-        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
-
-        // Paso 3: abrir WhatsApp con el mismo mensaje del correo.
-        setTimeout(() => {
-          window.open(waUrl, '_blank');
-        }, 700);
-      }, 900);
-    });
-  });
 </script>
 
 </body>
