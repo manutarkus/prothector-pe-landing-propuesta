@@ -6,6 +6,12 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": ["--yes", "http-server@14.1.1", "E:/5. Proyectos Web/Punto7/sitio-web", "-p", "5177", "-c-1", "--silent"],
       "port": 5177
+    },
+    {
+      "name": "punto7-original",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--yes", "http-server@14.1.1", "E:/5. Proyectos Web/Punto7/punto7publicidad-original", "-p", "5178", "-c-1", "--silent"],
+      "port": 5178
     }
   ]
 }
